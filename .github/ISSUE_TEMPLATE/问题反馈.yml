@@ -1,0 +1,73 @@
+name: 问题反馈 / Bug report
+description: 使用 job-apply-autopilot 时某个平台/环节出错、选择器失效、投递失败，或想提改进建议
+title: "[反馈] 平台 · 环节：现象"
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！提交前请确认**不含**手机号、邮箱、真实姓名、简历正文、账号密码等隐私信息。
+        也可以不在这里提，直接用 `python scripts/反馈工具.py new ...` 自动生成同样的内容。
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 平台
+      options:
+        - BOSS直聘
+        - 智联招聘
+        - 前程无忧（51job）
+        - 猎聘
+        - 58同城
+        - 全网搜岗 / 搜索引擎
+        - 台账 / 去重 / 脚本
+        - 安装与配置
+        - 其他
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: 出问题的环节
+      options:
+        - 查消息 / 回复
+        - 搜岗位 / 切城市
+        - 投递（点投递按钮）
+        - 附件简历
+        - 台账 / 去重清单写入
+        - 定时触发
+        - 全网搜岗
+        - 安装 / 配置
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: symptom
+    attributes:
+      label: 一句话现象
+      placeholder: 例：前程无忧点「投递」没反应
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 详细描述 / 复现步骤 / 报错信息
+      placeholder: |
+        1. 标签页当前 URL：
+        2. 做了什么操作：
+        3. 页面实际出现什么：
+        4. 期望是什么：
+        5. 报错文本 / 截图（可拖入本框）：
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 运行环境（系统 / Agent / Skill 版本）
+      placeholder: 例：Windows 11 / 豆包内置浏览器 / job-apply-autopilot 1.0.0
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 隐私确认
+      options:
+        - label: 我已确认内容中不包含手机号、邮箱、真实姓名、简历正文等隐私信息
+          required: true

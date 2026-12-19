@@ -1,0 +1,16 @@
+# 本地私有配置与数据，绝不提交
+config.yaml
+data/
+*.pdf
+*.docx
+*.csv
+!assets/*.csv
+
+# 系统与缓存
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.venv/
+.vscode/
+.idea/

@@ -1,0 +1,119 @@
+# ============================================================
+# job-apply-autopilot 个人配置（示例模板）
+# 复制为 config.yaml 后改成你自己的信息；config.yaml 已在 .gitignore 中，不会被开源。
+# 所有「个人相关」的内容都只应出现在这份配置里；SKILL / references 是通用流程。
+# ============================================================
+
+profile:
+  name: "你的名字"
+  phone: "13800000000"                  # 仅本地使用，勿提交到仓库
+  email: "you@example.com"
+  education: "XX大学 XX专业 本科"
+  graduation: "2026年6月已毕业，可全职到岗"   # 对外统一口径（按实际改）
+  location: "XX省XX市（可异地到岗）"
+  experience_years: 1
+  experiences:                          # 经历清单：写「公司/时间/角色/代表项目」，Agent 会据此写招呼语
+    - company: "A公司（活动策划执行，2026.01–2026.10）"
+      highlights: ["XX马拉松 现场执行", "XX国际赛事 竞赛组织", "XX体育中心 场馆巡查", "XX市级群众活动 活动落地"]
+    - company: "B公司（会务/会展执行，2025.06–2025.09）"
+      highlights: ["峰会现场执行", "搭建商/物料/预算对接"]
+  certificates: ["C1驾照"]
+  resume_file: "data/我的简历.pdf"       # 附件简历原件，放本地 data/，切勿放进开源仓库
+
+preferences:
+  salary_floor_monthly_cny: 5000        # 标价下限低于此数不投
+  interview: "只接受线上面试；对方要求线下时先争取线上视频，合适再去所在城市"
+  reject_reply: "谢谢您的邀请，这个岗位方向和我的求职方向不太匹配，祝您招聘顺利。"
+  acceptance_note: "合适可随时到岗"        # 招呼语结尾可用
+  never_reply_to_hr_greeting: true      # HR 主动来打招呼一律不回
+  reply_style: "口语化、一两句、不客套、不堆模板"
+  key_topics_relay_only: ["薪资底线", "入职时间", "offer 取舍"]   # 只转达不替用户决定
+
+# 账号级固定招呼语（多数平台网页端只能发账号唯一招呼语；写你在 App 里设置好的那句）
+greeting:
+  account_default: "你好，我做赛事和活动执行一年，想了解下这个岗位。"
+  # 点「立即沟通/投递」成功后补发的短句，由 Agent 按 JD 从下面的经验卡里挑 1 张改词；≤60 字，同一公司只补一条
+  supplement_suffix: "方便先线上视频聊十分钟吗？"
+
+# 经验卡（「经验卡直配」用）：按你自己的经历自由增删，一般 4–8 张
+# signal 写 JD 里常见的动作词/场景词；template 写一句你的对应经历 + 结尾邀约
+experience_cards:
+  - id: "①"
+    signal: "赛事执行、路跑、起终点、志愿者调度"
+    template: "路跑赛事的起终点动线和志愿者调度我跑过，XX马拉松三万人规模我在现场盯执行。方便先线上视频聊十分钟吗？"
+  - id: "②"
+    signal: "大型赛事、国际赛事、竞赛组织、安保/动线"
+    template: "XX国际赛事这类大型赛事的现场执行我跑过，竞赛区和动线都上手。方便先线上视频聊十分钟吗？"
+  - id: "③"
+    signal: "场馆运维、安全巡查、场地排期、开放管理"
+    template: "场馆日常运维、安全巡查、场地排期这块我做过，XX体育中心的巡查是我在跟。方便先线上视频聊十分钟吗？"
+  - id: "④"
+    signal: "市级/群众活动、政府街道、活动落地"
+    template: "市级群众活动的落地执行我跑过，XX群众活动从物料到现场都是我自己盯。方便先线上视频聊十分钟吗？"
+  - id: "⑤"
+    signal: "峰会、会展、搭建、供应商对接、预算"
+    template: "B 端活动的方案到落地我全程跟过，搭建商、物料、预算都自己对接过。方便先线上视频聊十分钟吗？"
+  - id: "⑥"
+    signal: "活动执行、多项目并行、出差、搬物料"
+    template: "执行公司项目制的活动我做过一年，不怕搬物料跑现场，合适能随时到岗。方便先线上视频聊十分钟吗？"
+
+targeting:
+  directions: ["赛事执行", "赛事运营", "场馆运营", "活动执行", "活动策划"]
+  keyword_groups:
+    A赛事类: ["赛事执行", "赛事运营", "赛事专员", "赛事策划", "赛事统筹", "竞赛组织", "竞赛部专员", "马拉松运营", "路跑运营", "赛事服务", "体育赛事运营", "赛事项目助理"]
+    B场馆类: ["场馆运营", "场馆管理", "场馆专员", "体育场馆运营", "体育馆运营", "运动中心运营", "球馆运营", "游泳馆运营", "场地运营", "场馆服务", "全民健身中心运营"]
+    C活动执行类: ["活动执行", "活动运营", "活动专员", "会务执行", "会展执行", "展会执行", "展陈执行", "路演执行", "活动统筹", "现场执行", "项目执行", "舞台/AV 执行", "庆典执行", "会议执行", "活动督导"]
+    D活动策划类: ["活动策划", "活动策划执行", "企划专员（活动向）", "市场活动专员", "品牌活动执行", "文旅活动策划", "社区/校园活动策划", "赛事活动策划"]
+    E文旅延伸: ["文旅运营", "文旅项目执行", "营地运营", "研学执行", "团建/拓展执行", "户外活动执行", "体育旅游运营"]
+    F英文: ["event executive", "event coordinator", "event operations", "venue operations", "sports event"]
+  # 城市白名单：可直接用 assets/城市白名单.yaml 里的整省写法，也可自己列
+  city_whitelist:
+    - 武汉
+    - 上海
+    - 郑州
+    - 南昌
+    - 合肥
+    - 南京
+    - 杭州
+    - 广州
+    - 深圳
+    - 济南
+    - 青岛
+  city_blacklist: ["北京"]
+  capital_priority: ["合肥", "南京", "杭州", "武汉", "济南", "郑州", "南昌", "广州"]
+  prefer_accommodation_cities: ["上海"]   # 这些城市优先「包吃包住/包住/提供住宿/员工宿舍」
+  exclude_keywords: ["电话销售", "地推", "发单", "保险", "泰康", "人寿", "纯教练", "带课", "内容标注", "保安", "行政前台", "品牌策划", "培训销售", "中介", "派遣", "押金", "培训费", "体检费"]
+  exclude_title_seniority: ["总监", "馆长", "经理", "主管", "主任"]   # 或 JD 要求 3 年以上/带团队
+  min_experience_ok_years: 1
+
+limits_per_day:
+  boss: 24
+  zhilian: 13
+  qiancheng51: 10
+  tongcheng58: 3
+  total: 50
+
+schedule:
+  rounds: ["09:00", "11:00", "13:00", "15:00", "17:00", "19:00"]  # 查消息+投递
+  daily_review: "21:00"                                            # 查消息+汇报+复盘，不投递
+
+paths:
+  # 留空则使用默认值（脚本会优先取环境变量 JOB_APPLY_HOME，否则取本目录的 data/）
+  ledger_csv: ""            # 投递台账（日期,时间,平台,岗位,公司,城市,薪资,匹配分,话术,状态,备注）
+  dedup_csv: ""             # 去重清单（平台,公司,城市,岗位,首次投递日期,来源）
+  review_dir: ""            # 复盘 md 输出目录
+  pool_csv: ""              # 全网搜岗候选池
+  search_report_dir: ""     # 全网搜岗报告目录
+
+platforms:
+  boss: "https://www.zhipin.com/web/geek/chat"
+  zhilian: "https://i.zhaopin.com/im"
+  qiancheng51: "https://we.51job.com/pc/search?keyword=活动执行&searchType=2&sortType=0"
+  liepin: "https://www.liepin.com/"
+  tongcheng58: "https://www.58.com/job/"
+
+# 问题反馈（scripts/反馈工具.py 使用）
+feedback:
+  repo_url: "https://github.com/<you>/job-apply-autopilot"   # 你的开源仓库地址，用来生成预填 Issue 链接；留空则只存本地
+  mode: "both"            # local=只存本地 data/feedback/；github=只生成 Issue 链接；both=两者都做
+  local_dir: ""           # 留空默认 data/feedback/
