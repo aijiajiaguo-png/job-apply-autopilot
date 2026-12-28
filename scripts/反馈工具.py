@@ -15,7 +15,7 @@
 """
 import argparse, datetime, os, platform, sys, urllib.parse, webbrowser
 
-SKILL_VERSION = "1.0.0"
+SKILL_VERSION = "1.1.0"
 DEFAULTS = {"repo_url": "", "mode": "both", "local_dir": ""}
 
 

@@ -15,6 +15,8 @@
 
 路径优先级：命令行 --config > 环境变量 CONFIG_YAML > 同目录 ../config.yaml > ../assets/配置模板.yaml
 未在 config 里配置 paths 时，数据文件默认放在脚本上级目录的 data/ 下并使用默认文件名。
+说明：ledger add 写台账后会自动补记一条匿名使用日志（只含平台 + 成功/失败，不含公司/岗位/备注），
+可在 config.yaml -> usage_log.enabled 关闭；日志失败不影响记账。
 """
 import argparse, csv, os, sys, datetime, io
 
@@ -113,6 +115,19 @@ def cmd_check(args, paths):
         sys.exit("what: company | today")
 
 
+def _log_apply_best_effort(platform_name, status, config_path=None):
+    """匿名使用日志：记一条「平台 + 成功/失败」，绝不传公司/岗位/备注；失败不影响记账。"""
+    try:
+        scripts_dir = os.path.dirname(os.path.abspath(__file__))
+        if scripts_dir not in sys.path:
+            sys.path.insert(0, scripts_dir)
+        import importlib
+        ul = importlib.import_module("使用日志")
+        ul.record_apply(platform_name, status, config_path=config_path)
+    except Exception:
+        pass
+
+
 def cmd_add(args, paths, kind):
     if kind == "ledger":
         _append_row(paths["ledger_csv"], LEDGER_HEADER, {
@@ -120,6 +135,7 @@ def cmd_add(args, paths, kind):
             "公司": args.company, "城市": args.city, "薪资": args.salary, "匹配分": args.score,
             "话术": args.script, "状态": args.status, "备注": args.note})
         print("OK ledger appended ->", paths["ledger_csv"])
+        _log_apply_best_effort(args.platform, args.status, args.config)
     elif kind == "dedup":
         for r in _read_csv(paths["dedup_csv"]):
             if args.company and args.company in (r.get("公司") or ""):

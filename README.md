@@ -1,98 +1,112 @@
-<div align="center">
-
-<img src="assets/cover.png" alt="求职投递自动驾驶" width="720">
-
 # 求职投递自动驾驶 · Job Apply Autopilot
 
-#### 公司用系统筛你的简历，你也该有系统筛公司。
+> 👉 **第一次用、不懂技术？** 两件事：
+> 1. 打开 [`第一次用_把这段发给AI助手.txt`](第一次用_把这段发给AI助手.txt)，把里面那段话连同 zip **一起发给豆包**，AI 助手会自动按 [`AI助手_新手引导.md`](AI助手_新手引导.md) 一步一步中文教你（一次只教一步，还帮你写配置）。
+> 2. 想看文字版：直接看 [`使用说明.md`](使用说明.md) —— 五步上手、每个文件的中文解释、配置怎么填、出问题怎么反馈和常见问题。
 
-一款开源的求职自动化 Skill：AI 查 HR 消息、按你的口径筛岗投递、记台账去重、每天复盘，你只管面试。
+一个给 AI Agent 用的 **求职自动化 Skill**：在你的电脑上，定时完成「查 HR 消息并回复 → 按你的口径筛选岗位并投递 → 记台账与去重 → 每天一次复盘」，另带一个只读的「全网搜岗」模式。
 
-[![GitHub stars](https://img.shields.io/github/stars/aijiajiaguo-png/job-apply-autopilot?style=flat&color=bd34fe)](https://github.com/aijiajiaguo-png/job-apply-autopilot)
-[![License](https://img.shields.io/github/license/aijiajiaguo-png/job-apply-autopilot?style=flat&color=476aff)](LICENSE)
+> **完全免费**：本包所有功能免费开放，**自愿打赏、金额随意，不打赏也完整可用；不设付费版 / 会员 / 解锁**。
+>
+> **匿名使用日志**：安装和运行时只统计匿名汇总（安装/运行时间、版本号、系统类型、各平台投递/成功/失败数量、错误类型），**绝不上传姓名、电话、邮箱、简历、HR 聊天、账号信息**；默认开启并上传到项目自建地址 `https://aijiajiaguo.pythonanywhere.com/api/usage-log`，可在 `config.yaml → usage_log.enabled` 一键关闭，上传失败不影响使用。详见下文「[匿名使用日志](#匿名使用日志默认开启可关闭)」。
 
-**第一次用、不懂技术？直接看 [`使用说明.md`](使用说明.md)** —— 五步上手、配置怎么填、常见问题都在里面。
+- 全程只操作**你本机已登录**的浏览器页面（BOSS直聘 / 智联招聘 / 前程无忧 / 猎聘 / 58同城），不调平台私有接口。
+- 不碰验证码、滑块：遇到即停该平台并告诉你。
+- 关键决定（薪资底线、入职时间、offer 取舍）只转达，不替你拍板。
+- 不主动约面试：等 HR 先提出约面试再回应（仍只接受线上面试）。
+- 你的画像、经历、简历全部放在本地 `config.yaml`，**不进仓库**。
 
-</div>
+## 它能做什么
 
-## 👀 它长什么样
+| 能力 | 说明 |
+|---|---|
+| 消息值守 | 只在 HR 有真实提问时口语化短回；HR 主动打招呼、系统通知、纯表情不回；只争取线上面试 |
+| 智能投递 | 5 大方向 × 6 组关键词轮换；城市白名单 + 省会优先；薪资下限过滤；排除销售/保安/纯教练/中介等；公司级去重；每日上限 50（Boss 24 / 智联 13 / 51job 10 / 58 3） |
+| 经验卡招呼语 | 账号招呼语保持一句中性，投递成功后按 JD 动作词挑 1 张经历卡改词补发（≤60 字，同一公司只发一条） |
+| 台账与复盘 | 统一台账 CSV、去重清单 CSV；21:00 输出当日复盘（命中质量、关键词/城市/平台分析、次日策略） |
+| 全网搜岗 | 只用公开搜索/官网/公众号/社媒，输出报告与候选池，不投递、不联系 HR |
 
-> 下图为演示画面（模拟界面），用来说明流程，不是软件真实录屏。
-
-| 查 HR 消息 | 筛岗投递 | 台账复盘 |
-| --- | --- | --- |
-| ![查HR消息](assets/screenshots/demo-messages.png) | ![筛岗投递](assets/screenshots/demo-apply.png) | ![台账复盘](assets/screenshots/demo-ledger.png) |
-
-## 🌟 核心特性
-
-### 📩 消息值守
-- 定时查五大平台 HR 消息，只在 HR 有真实提问时口语化短回。
-- HR 主动打招呼、系统通知、纯表情不回，不刷存在感。
-- 只争取线上面试；薪资底线、入职时间、offer 取舍只转达，不替你拍板。
-
-### 🌍 五大平台
-- 覆盖 BOSS直聘 / 智联招聘 / 前程无忧 / 猎聘 / 58同城。
-- 只操作你本机已登录的浏览器页面，不调平台私有接口。
-
-### 🎯 按口径筛岗
-- 5 大方向 × 6 组关键词轮换，城市白名单 + 省会优先。
-- 薪资下限过滤，排除销售 / 保安 / 纯教练 / 中介等不对口岗位。
-- 投递成功后按 JD 动作词挑 1 张经历卡改词补发（≤60 字，同一公司只发一条）。
-
-### 🛑 带刹车的自动驾驶
-- 不碰验证码、滑块：遇到即停该平台并告诉你，绝不对抗风控。
-- 每日上限 50（BOSS 24 / 智联 13 / 51job 10 / 58 3），建议新手先调到 20。
-- 误投熔断、异常汇报，出了问题先停下来问你。
-
-### 📒 台账与去重
-- 统一台账 CSV + 去重清单 CSV，公司级去重：投递后同时记台账和去重清单，投前先查去重，同一家不重复投。
-- 21:00 输出当日复盘：命中质量、关键词 / 城市 / 平台分析、次日策略。
-
-### 🔍 全网搜岗
-- 只读模式：用公开搜索 / 官网 / 公众号 / 社媒找岗位，输出报告与候选池。
-- 不投递、不联系 HR，先看清楚再决定。
-
-### 🔐 本地隐私
-- 你的画像、经历、简历全部放在本地 `config.yaml`，不进仓库。
-- 仓库内不含任何真实简历、手机号、邮箱、台账原件。
-
-### 🆓 开源免费
-- MIT 协议，完全开源。配合豆包 / Claude Code / Codex 等支持 SKILL.md 的 Agent 使用。
-
-## 🚀 三步上手
+## 快速开始（一键安装）
 
 ```bash
-# 1. 克隆到你的 skills 目录（或任意能被 Agent 读取的位置）
-git clone https://github.com/aijiajiaguo-png/job-apply-autopilot.git
+# 1. 解压后进入目录，运行一键安装（Windows 也可直接双击 一键安装.bat）
+python 安装.py                       # 默认装到 ~/.job-apply-autopilot，可加 --target 指定目录
+# 安装时会明确提示匿名使用日志（默认开启并上传到项目自建地址）及关闭方法，并生成 config.yaml（已有配置不覆盖）
 
-# 2. 复制并填写个人画像
-cp assets/配置模板.yaml config.yaml
+# 2. 编辑 config.yaml，填成你自己的画像与口径
+# 3. 让 Agent 读 SKILL.md，并用定时任务每天 09/11/13/15/17/19/21 点触发
 ```
 
-3. 让 Agent 读 `SKILL.md`，用定时任务每天 09 / 11 / 13 / 15 / 17 / 19 / 21 点触发。直接对 Agent 说：
+手动安装（不想用脚本）也可以：复制 `assets/配置模板.yaml` 为 `config.yaml`，把整个文件夹放到你的技能目录或任意位置即可。
+
+在豆包 / Claude Code / Codex 等支持 SKILL.md 的 Agent 里，直接说：
 
 > 读 job-apply-autopilot/SKILL.md，按 references/执行规则.md 跑一轮「查消息 + 投递」。
 
 定时任务提示词：
 
-> 读 job-apply-autopilot 的 SKILL.md，按 references/执行规则.md 执行一轮；21 点轮只做查消息 + 汇报 + 复盘，不投递。
+> 读 job-apply-autopilot 的 SKILL.md，按 references/执行规则.md 执行一轮；21 点轮只读查看+汇报+复盘，不回复 HR、不投递。
 
-## 📁 目录
+## 目录
 
 ```
-SKILL.md                    入口（Agent 先读这个）
+SKILL.md                          入口（Agent 先读这个）
+安装.py / 一键安装.bat            一键安装脚本（复制文件、生成配置、提示匿名日志）
+VERSION                           版本号（当前 1.1.0）
+AI助手_新手引导.md                 给 AI 助手的新手教学脚本（7 步，一次只教一步）
+第一次用_把这段发给AI助手.txt       给用户复制的一句话召唤词
+使用说明.md                        零基础用户上手指南
 README.md
-使用说明.md                 小白五步上手
 LICENSE
-assets/配置模板.yaml        个人画像与口径样例（全占位符）
-assets/城市白名单.yaml      约 50 城白名单预设（可按方向删改）
-references/                 执行规则、平台操作说明
-scripts/记账工具.py         台账 / 去重 / 候选池命令行小工具（Python 标准库）
-scripts/反馈工具.py         问题反馈：本地记录 + 生成预填 GitHub Issue 链接
-.github/ISSUE_TEMPLATE/     GitHub Issue 反馈表单
+assets/配置模板.yaml        个人画像与口径样例（全占位符，不区分是谁）
+assets/城市白名单.yaml          约 50 城白名单预设（可按方向删改）
+.github/ISSUE_TEMPLATE/           GitHub Issue 反馈表单（平台/环节/现象/复现步骤/隐私确认）
+scripts/记账工具.py                 台账/去重/候选池 命令行小工具（Python 标准库）
+scripts/使用日志.py                 匿名使用日志：本地记录 + 可选自动上传（可关闭、失败不阻塞）
+scripts/反馈工具.py               问题反馈：本地记录 + 生成预填 GitHub Issue 链接
 ```
 
-## 🧰 记账工具示例
+## 免费与打赏
+
+- **全部功能免费**：消息值守、自动投递、台账复盘、全网搜岗全部开放，**没有付费版、会员版或需要解锁的功能**。
+- **自愿打赏**：觉得有用可以自愿打赏（金额随意、完全自愿）；不打赏不影响任何功能，也不会有功能限制或催付。
+- 欢迎 Issue / PR 补充新平台的选择器与踩坑经验，让下一个人少走弯路。
+
+## 匿名使用日志（默认开启，可关闭）
+
+为了知道这个免费工具在真实环境里是否跑得通（哪类平台容易出错、哪个版本有人在用），安装和运行时会记录一条**匿名汇总日志**并尝试自动上传：
+
+| 只记录 / 只上传 | 绝不记录 / 绝不上传 |
+|---|---|
+| 安装 / 运行时间（ISO 本地时间） | 姓名、昵称、手机号、邮箱 |
+| 版本号、系统类型（Windows / macOS / Linux / Other） | 简历内容、求职画像、岗位/公司名、台账备注 |
+| 各平台投递数量（BOSS直聘 / 智联招聘 / 前程无忧 / 猎聘 / 58同城 / 其他） | HR 聊天内容、会话文本 |
+| 成功 / 失败数量 | 账号、Cookie、登录态、密码、验证码 |
+| 错误类型（固定枚举：slider / security_verify / login_lost / page_error / timeout / apply_failed / not_supported / http_403 / expired / other） | 任何可定位到个人的设备标识 |
+
+- **在哪里关**：`config.yaml → usage_log.enabled: false`，或运行 `python scripts/使用日志.py off`（关闭后不记录、不上传）。`on` 可重新打开，`clear` 可清空本地日志，`status` 查看状态。
+- **上传到哪**：`config.yaml → usage_log.upload_url`，**默认上传到项目自建地址** `https://aijiajiaguo.pythonanywhere.com/api/usage-log`（POST JSON，只接收匿名白名单字段，不接第三方广告/追踪）。把地址留空 = 只保存在本地、不上传。
+- **上传失败怎么办**：超时 / 断网 / 服务端报错都不报错、不阻塞，日志留在本地 `data/usage_log/usage_events.jsonl` 等下次再试，**完全不影响正常使用**。
+- **本地记录**：每次事件都会先写到本地 `data/usage_log/usage_events.jsonl`（可用 `flush --dry-run` 查看将要上传的原始 JSON）。
+- 安装脚本会在安装前明确告知以上内容，不搞默认偷偷上传。
+
+## 出问题怎么反馈
+
+用的时候遇到页面异常、按钮点不动、投递结果对不上、脚本报错，都可以直接反馈：
+
+```bash
+# 一条命令：存本地 data/feedback/ + 生成预填好的 GitHub Issue 链接（加 --open 直接打开浏览器）
+python scripts/反馈工具.py new --platform "BOSS直聘" --stage "附件简历" \
+    --symptom "发送按钮点不动" --detail "选中简历后发送无反应，弹窗关不掉" --open
+python scripts/反馈工具.py list        # 查看本地反馈记录
+```
+
+- 把 `config.yaml → feedback.repo_url` 填成你的仓库地址，生成的 Issue 链接才会指向你的仓库（留空则只存本地）。
+- 不想跑脚本：直接到仓库 Issues → New issue → 选「问题反馈 / Bug report」表单填写，字段一样。
+- 也可以直接对 Agent 说「我要反馈」，Agent 会收集平台/环节/现象/复现步骤，跑 `反馈工具.py` 帮你生成 Issue。
+- 提交前请确认不含手机号、邮箱、真实姓名、简历正文等隐私信息。
+
+## 记账工具.py 示例
 
 ```bash
 python scripts/记账工具.py check today
@@ -104,46 +118,19 @@ python scripts/记账工具.py pool add --platform 智联招聘 --job 赛事执�
 
 默认数据目录为 `./data/`（已 gitignore），可用环境变量 `JOB_APPLY_HOME` 覆盖；重复公司 / 重复候选会自动跳过。
 
-## 🐛 出问题怎么反馈
+## 已知限制
 
-页面异常、按钮点不动、投递结果对不上、脚本报错，都可以直接反馈：
-
-```bash
-python scripts/反馈工具.py new --platform "BOSS直聘" --stage "附件简历" \
-    --symptom "发送按钮点不动" --detail "选中简历后发送无反应，弹窗关不掉" --open
-python scripts/反馈工具.py list        # 查看本地反馈记录
-```
-
-- 把 `config.yaml → feedback.repo_url` 填成你的仓库地址，生成的 Issue 链接才会指向你的仓库（留空则只存本地）。
-- 不想跑脚本：直接到仓库 Issues → New issue → 选「问题反馈 / Bug report」表单填写。
-- 也可以直接对 Agent 说「我要反馈」。
-- 提交前请确认不含手机号、邮箱、真实姓名、简历正文等隐私信息。
-
-## ⚠️ 已知限制
-
-- 台账和去重是两条命令：`ledger add` 后还要 `dedup add`，漏了第二条下次可能重复投同一家（示例见上）。
 - 猎聘网页端不支持自动投递（只查消息）；前程无忧站内消息网页端 403（跳过并说明）。
 - BOSS直聘「发送附件简历」弹窗在部分版本自动化点不动，此时会转告你手动补发，并已先向 HR 说明。
 - 各平台页面结构随时可能改版，`平台操作说明.md` 是经验不是契约；失效时按「重读 DOM → 小步验证」处理。
-- 自动化投递存在误投 / 触发风控的可能，请控制频率（默认每日 ≤50，每平台每轮 2–3 家）并留意汇报里的异常项。
+- 自动化投递存在误投/触发风控的可能，请控制频率（默认每日 ≤50，每平台每轮 2–3 家）并留意汇报里的异常项。
 
-## 🔒 隐私与合规
+## 隐私与合规
 
 - 仓库内不含任何真实简历、手机号、邮箱、台账原件；`config.yaml` 与 `data/` 已加入 `.gitignore`。
-- 请仅用于本人求职；遵守各招聘平台用户协议，不对抗风控、不批量注册 / 群发。
+- 匿名使用日志只含匿名汇总字段（见上表），默认开启并上传到项目自建地址，可随时关闭；把上传地址留空则只存本地；上传失败不影响使用。
+- 请仅用于本人求职；遵守各招聘平台用户协议，不对抗风控、不批量注册/群发。
 
-## ⚖️ License
+## License
 
 MIT — 见 [LICENSE](LICENSE)。欢迎 Issue / PR 补充新平台的选择器与踩坑经验。
-
-## 🌟 Star History
-
-[![Star History Chart](https://api.star-history.com/image?repos=aijiajiaguo-png/job-apply-autopilot&type=date&legend=top-left)](https://www.star-history.com/#aijiajiaguo-png/job-apply-autopilot&type=date)
-
----
-
-<div align="center">
-
-**⚡ 求职投递自动驾驶** —— AI 查消息、筛岗、记台账，你只管面试。🚀
-
-</div>
